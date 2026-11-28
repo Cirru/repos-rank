@@ -140,7 +140,8 @@
                 js-nullish->option $ contract/object-field |GitHub.search response |total_count
                 (:none) 0
                 (:some value)
-                  if (bool? value)
+                  if
+                    = |boolean $ js/typeof value
                     if (contract/expect-bool |total_count value) (raise "|total_count must be a Number") 0
                     contract/expect-number |total_count value
           :examples $ []
