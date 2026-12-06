@@ -37,10 +37,10 @@
               headers-set! headers |Authorization $ str "|token " github-token
               headers-set! headers |User-Agent |calcit-repos-rank
               match
-                js-await $ fetch-request url (shared/HttpMethod :get) headers
+                calcit.js/js-await $ fetch-request url (shared/HttpMethod :get) headers
                 (:ok response)
                   match
-                    js-await $ response-text response
+                    calcit.js/js-await $ response-text response
                     (:ok text)
                       cb $ read-search-count text
                     (:err error)
