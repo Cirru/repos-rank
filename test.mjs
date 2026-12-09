@@ -1,9 +1,25 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import { parse_cirru_edn, to_js_data } from '@calcit/procs';
-import { read_search_count } from './js-out/app.main.mjs';
+import { count$bang, read_search_count } from './js-out/app.main.mjs';
+
+test('language input validates the entire JSON array before starting a crawl', (t) => {
+  const originalCwd = process.cwd();
+  mkdirSync(resolve('.calcit'), { recursive: true });
+  const fixture = mkdtempSync(resolve('.calcit/languages-test-'));
+  mkdirSync(resolve(fixture, 'data'));
+  process.chdir(fixture);
+  t.after(() => {
+    process.chdir(originalCwd);
+    rmSync(fixture, { recursive: true, force: true });
+  });
+  for (const text of ['{', '{}', '["Cirru","Lisp",42]']) {
+    writeFileSync('data/languages.json', text);
+    assert.throws(() => count$bang());
+  }
+});
 
 test('count decoding accepts nullable response data and rejects a malformed count', () => {
   assert.equal(read_search_count('{"total_count":42,"items":[{"description":null},null]}'), 42);
