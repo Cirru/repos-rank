@@ -15,7 +15,7 @@
   "repository": "git@github.com:Cirru/repos-rank.git",
   "license": "MIT",
   "dependencies": {
-    "@calcit/procs": "0.61.0",
+    "@calcit/procs": "0.62.0-alpha.4",
     "dotenv": "^17.4.2",
     "js-yaml": "^5.4.1"
   }

@@ -8,7 +8,7 @@ Count repos by language on GitHub
 
 ### 使用者影响
 
-升级到 Calcit 和 `@calcit/procs` **0.61.0** 后，请用 Node 24、Caps 和 Yarn 4.18.0 重新安装依赖并构建。抓取范围、等待时间和结果文件格式继续适用。响应中的计数在 JSON 边界解码为 Number。网络及定时器使用正式 `js-ffi` **0.2.37**。
+升级到 Calcit 和 `@calcit/procs` **0.62.0-alpha.4** 后，请用 Node 24、Caps 和 Yarn 4.18.0 重新安装依赖并构建。抓取范围、等待时间和结果文件格式继续适用。响应中的计数在 JSON 边界解码为 Number。网络及定时器使用正式 `js-ffi` **0.2.42**（该版本自身仍声明 alpha.3；本项目已在 alpha.4 下验证实际使用的入口）。语言列表使用封闭 `JsonValue` 解析，并在抓取前检查整个数组，非数组或非字符串值仍报错。
 
 读取排名时，排序及输出直接使用 `Tuple<String, Number>`，保留按计数降序输出。原离线测试使用合成响应，另用合成结果文件验证了生成 JS 的排序和名称。
 
@@ -21,7 +21,7 @@ yarn test
 ```
 
 `yarn test` 只使用假响应和 `.calcit/` 中的临时数据，不访问 GitHub API、不读取现有数据或 `.env`。
-它只覆盖两次抓取、异步续接和结果写入，不代表真实 GitHub 授权或限流已验证。
+它覆盖非法语言列表、两次抓取、异步续接和结果写入，不代表真实 GitHub 授权或限流已验证。
 
 手动抓取前准备 `data/languages.yml`，然后执行 `node scripts/generate-languages.mjs`。
 在环境或本地 `.env` 设置 `GITHUB_API_TOKEN` 后，执行 `node main.mjs`。

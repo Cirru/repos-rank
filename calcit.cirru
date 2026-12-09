@@ -60,13 +60,17 @@
           :code $ quote $ defn count! ()
             let
                 all-langs $ take
-                  decode-map-as
-                    match
-                        read-text! |./data/languages.json
-                        , .parse-json
-                      (:ok raw) raw
-                      (:err error) (raise error)
-                    List String
+                  match
+                    json:parse $ read-text! |./data/languages.json
+                    (:err error) (raise error)
+                    (:ok doc)
+                      match doc
+                        (:array items)
+                          map items $ fn (item)
+                            match item
+                              (:string language) language
+                              _ $ raise |expected-language-string
+                        _ $ raise |expected-language-array
                   , 2
                 chunk-size 815
                 language-chunks $ split-chunks all-langs chunk-size
