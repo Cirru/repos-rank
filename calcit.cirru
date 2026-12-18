@@ -23,7 +23,7 @@
       :defs $ {}
         'chan-count-language! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn chan-count-language! (lang cb)
-            hint-fn $ Fn String
+            fn-type $ Fn String
               Fn Number (-> Unit) (:features :js-ffi)
               -> Unit
               :features :js-ffi
@@ -76,9 +76,7 @@
                 language-chunks $ split-chunks all-langs chunk-size
               process-chunk! ({})
                 (first language-chunks) .unwrap
-                fn (merged)
-                  hint-fn $ Fn (Map String Number) (-> Unit) (:features :js-ffi)
-                  println |Saving...
+                fn (merged) (println |Saving...)
                   write-text! |data/result.cirru $ format-cirru-edn merged
                   println |Done!
           :examples $ []
@@ -100,10 +98,8 @@
                 entries $ to-pairs raw-data
                 sorted $ .sort-by (.to-list entries)
                   fn (entry)
-                    hint-fn $ Fn (Tuple String Number) (-> Number)
                     let[] (_lang size) entry $ - 0 size
                 lines $ map-indexed sorted $ fn (idx entry)
-                  hint-fn $ Fn Number (Tuple String Number) (-> String)
                   let[] (lang size) entry $ str idx "|\t" size "|\t" lang
                 data $ lines.join-string "|\n"
               println |size data
@@ -121,11 +117,8 @@
                     first items
                     , .unwrap
                 chan-count-language! lang $ fn (repos-count)
-                  hint-fn $ Fn Number (-> Unit) (:features :js-ffi)
                   println |Got (format-cirru-edn lang) repos-count
-                  delay! 4500 $ fn ()
-                    hint-fn $ Fn (-> Unit) (:features :js-ffi)
-                    process-chunk! (assoc acc lang repos-count) (rest items) cb
+                  delay! 4500 $ fn () $ process-chunk! (assoc acc lang repos-count) (rest items) cb
                 , &unit
           :examples $ []
           :schema $ quote $ Fn (Map String Number) (List String)
